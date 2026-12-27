@@ -1,5 +1,6 @@
 import type {
   AdiabaticFlameResponse,
+  PfrSimulationResponse,
   ReactionCalorimetryResponse,
   ThermalMixingResponse,
   TitrationResponse,
@@ -94,4 +95,36 @@ export function downloadAdiabaticCsv(data: AdiabaticFlameResponse): void {
     )
   }
   triggerCsvDownload(rows.join('\n') + '\n', 'numerforge-calorimetry-adiabatic-flame.csv')
+}
+
+export function downloadPfrCsv(data: PfrSimulationResponse): void {
+  const concKeys = Object.keys(data.concentrations_m)
+  const headers = [
+    'volume_l',
+    'conversion',
+    'temperature_k',
+    'pressure_ratio',
+    'rate_mol_per_l_s',
+    'levenspiel_fa0_over_ra_l',
+    ...concKeys.map((k) => `conc_${k.replace(/[^a-zA-Z0-9]+/g, '_')}_m`),
+  ]
+  const rows = [headers.join(',')]
+  for (let i = 0; i < data.volumes_l.length; i += 1) {
+    rows.push(
+      [
+        data.volumes_l[i],
+        data.conversions[i],
+        data.temperatures_k[i],
+        data.pressure_ratios[i],
+        data.rates_mol_per_l_s[i],
+        data.levenspiel_y[i] ?? '',
+        ...concKeys.map((k) => data.concentrations_m[k][i]),
+      ].join(','),
+    )
+  }
+  const slug = data.reaction_name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+  triggerCsvDownload(rows.join('\n') + '\n', `numerforge-pfr-${slug}.csv`)
 }

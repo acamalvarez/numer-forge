@@ -114,6 +114,8 @@ npm run lint
 | `POST` | `/api/solvers/calorimetry/mixing` | Solve adiabatic thermal mixing and ice–water latent-heat equilibrium |
 | `POST` | `/api/solvers/calorimetry/reaction` | Solve coffee-cup reaction calorimetry and Newton cooling extrapolation |
 | `POST` | `/api/solvers/calorimetry/adiabatic` | Solve NIST Shomate $C_p(T)$ adiabatic flame temperature and $\phi$-sweep |
+| `GET` | `/api/data/pfr/reactions` | Curated liquid/gas PFR reaction kinetics presets |
+| `POST` | `/api/solvers/pfr` | Integrate coupled PFR mole, energy, and Ergun pressure-drop ODEs |
 
 ---
 

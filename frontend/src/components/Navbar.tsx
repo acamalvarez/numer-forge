@@ -10,6 +10,7 @@ export function Navbar() {
   const isCatalog = pathname === '/'
   const isTitration = pathname.startsWith('/problems/acid-base-titration')
   const isCalorimetry = pathname.startsWith('/problems/calorimetry-enthalpy')
+  const isPfr = pathname.startsWith('/problems/pfr-reactor-sizing')
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
@@ -50,7 +51,7 @@ export function Navbar() {
             aria-current={isTitration ? 'page' : undefined}
             className="nf-nav-link inline-flex h-16 items-center px-3 text-sm font-medium text-slate-700 transition-colors hover:text-slate-950"
           >
-            Acid–Base Titration
+            Titration
           </Link>
           <Link
             to="/problems/calorimetry-enthalpy"
@@ -58,6 +59,13 @@ export function Navbar() {
             className="nf-nav-link inline-flex h-16 items-center px-3 text-sm font-medium text-slate-700 transition-colors hover:text-slate-950"
           >
             Calorimetry
+          </Link>
+          <Link
+            to="/problems/pfr-reactor-sizing"
+            aria-current={isPfr ? 'page' : undefined}
+            className="nf-nav-link inline-flex h-16 items-center px-3 text-sm font-medium text-slate-700 transition-colors hover:text-slate-950"
+          >
+            PFR Reactor
           </Link>
           <a
             href={API_DOCS_URL}
@@ -124,6 +132,16 @@ export function Navbar() {
                 className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-slate-800 hover:bg-slate-100 aria-[current=page]:bg-blue-50 aria-[current=page]:text-blue-700"
               >
                 Calorimetry
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/problems/pfr-reactor-sizing"
+                aria-current={isPfr ? 'page' : undefined}
+                onClick={() => setMobileOpen(false)}
+                className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-slate-800 hover:bg-slate-100 aria-[current=page]:bg-blue-50 aria-[current=page]:text-blue-700"
+              >
+                PFR Reactor
               </Link>
             </li>
             <li>

@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes_calorimetry import router as calorimetry_router
 from app.api.routes_catalog import router as catalog_router
+from app.api.routes_pfr import router as pfr_router
 from app.api.routes_titration import router as titration_router
 from app.config import get_settings
 from app.data.store import init_data_store
@@ -46,6 +47,7 @@ def create_app() -> FastAPI:
     app.include_router(catalog_router)
     app.include_router(titration_router)
     app.include_router(calorimetry_router)
+    app.include_router(pfr_router)
 
     return app
 
