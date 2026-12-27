@@ -14,6 +14,7 @@ from app.schemas.calorimetry import (
     ShomateSpeciesRecord,
 )
 from app.schemas.catalog import CompoundRecord, CompoundType, ProblemMetadata
+from app.schemas.pfr import PfrReactionRecord
 
 DATA_DIR = Path(__file__).resolve().parent
 
@@ -32,6 +33,8 @@ class ReferenceDataStore:
     shomate_species_by_id: dict[str, ShomateSpeciesRecord]
     combustion_fuels: tuple[CombustionFuelRecord, ...]
     combustion_fuels_by_id: dict[str, CombustionFuelRecord]
+    pfr_reactions: tuple[PfrReactionRecord, ...]
+    pfr_reactions_by_id: dict[str, PfrReactionRecord]
 
     def list_compounds(self, compound_type: CompoundType | None = None) -> list[CompoundRecord]:
         """Return all compounds, optionally filtered by acid/base type."""
@@ -63,6 +66,10 @@ class ReferenceDataStore:
         """Look up a NIST Shomate gas species by ID."""
         return self.shomate_species_by_id.get(species_id)
 
+    def get_pfr_reaction(self, reaction_id: str) -> PfrReactionRecord | None:
+        """Look up a curated PFR reaction preset by ID."""
+        return self.pfr_reactions_by_id.get(reaction_id)
+
 
 _store: ReferenceDataStore | None = None
 
@@ -72,10 +79,12 @@ def load_reference_data(data_dir: Path = DATA_DIR) -> ReferenceDataStore:
     compounds_raw = json.loads((data_dir / "compounds.json").read_text(encoding="utf-8"))
     problems_raw = json.loads((data_dir / "problems.json").read_text(encoding="utf-8"))
     calorimetry_raw = json.loads((data_dir / "calorimetry_data.json").read_text(encoding="utf-8"))
+    pfr_raw = json.loads((data_dir / "pfr_reactions.json").read_text(encoding="utf-8"))
 
     compounds = tuple(TypeAdapter(list[CompoundRecord]).validate_python(compounds_raw))
     problems = tuple(TypeAdapter(list[ProblemMetadata]).validate_python(problems_raw))
     cal_data = CalorimetryDataset.model_validate(calorimetry_raw)
+    pfr_reactions = tuple(TypeAdapter(list[PfrReactionRecord]).validate_python(pfr_raw))
 
     compounds_by_id: dict[str, CompoundRecord] = {}
     for compound in compounds:
@@ -93,6 +102,7 @@ def load_reference_data(data_dir: Path = DATA_DIR) -> ReferenceDataStore:
     reactions_by_id = {r.id: r for r in cal_data.reactions}
     shomate_by_id = {s.id: s for s in cal_data.shomate_species}
     fuels_by_id = {f.id: f for f in cal_data.fuels}
+    pfr_by_id = {r.id: r for r in pfr_reactions}
 
     for fuel in cal_data.fuels:
         if fuel.species_id not in shomate_by_id:
@@ -111,6 +121,8 @@ def load_reference_data(data_dir: Path = DATA_DIR) -> ReferenceDataStore:
         shomate_species_by_id=shomate_by_id,
         combustion_fuels=tuple(cal_data.fuels),
         combustion_fuels_by_id=fuels_by_id,
+        pfr_reactions=pfr_reactions,
+        pfr_reactions_by_id=pfr_by_id,
     )
 
 

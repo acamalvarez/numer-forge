@@ -4,6 +4,9 @@ import type {
   CalorimetryReferenceResponse,
   CompoundRecord,
   CompoundType,
+  PfrReactionRecord,
+  PfrSimulationRequest,
+  PfrSimulationResponse,
   ProblemMetadata,
   ReactionCalorimetryRequest,
   ReactionCalorimetryResponse,
@@ -141,6 +144,21 @@ export function simulateAdiabaticFlame(
   signal?: AbortSignal,
 ): Promise<AdiabaticFlameResponse> {
   return requestJson<AdiabaticFlameResponse>('/api/solvers/calorimetry/adiabatic', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+    signal,
+  })
+}
+
+export function fetchPfrReactions(signal?: AbortSignal): Promise<PfrReactionRecord[]> {
+  return requestJson<PfrReactionRecord[]>('/api/data/pfr/reactions', { signal })
+}
+
+export function simulatePfr(
+  payload: PfrSimulationRequest,
+  signal?: AbortSignal,
+): Promise<PfrSimulationResponse> {
+  return requestJson<PfrSimulationResponse>('/api/solvers/pfr', {
     method: 'POST',
     body: JSON.stringify(payload),
     signal,

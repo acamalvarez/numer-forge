@@ -21,10 +21,10 @@
     "slug": "pfr-reactor-sizing",
     "title": "Plug Flow Reactor (PFR) Conversion & Sizing",
     "discipline": "Reaction Engineering",
-    "tags": ["ODE Integration", "Kinetics", "Design Equation"],
-    "summary": "Integrate molar and energy balances along reactor volume for isothermal and non-isothermal gas/liquid-phase reactions.",
-    "status": "coming_soon",
-    "route": null
+    "tags": ["ODE Integration", "Kinetics", "Levenspiel", "Pressure Drop"],
+    "summary": "Integrate coupled mole, energy, and Ergun pressure-drop ODEs for isothermal, adiabatic, and jacketed PFRs with reversible equilibrium limits and Levenspiel PFR vs. CSTR sizing.",
+    "status": "available",
+    "route": "/problems/pfr-reactor-sizing"
   },
   {
     "slug": "mccabe-thiele-distillation",
