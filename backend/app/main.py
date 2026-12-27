@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.routes_calorimetry import router as calorimetry_router
 from app.api.routes_catalog import router as catalog_router
 from app.api.routes_titration import router as titration_router
 from app.config import get_settings
@@ -44,6 +45,7 @@ def create_app() -> FastAPI:
 
     app.include_router(catalog_router)
     app.include_router(titration_router)
+    app.include_router(calorimetry_router)
 
     return app
 

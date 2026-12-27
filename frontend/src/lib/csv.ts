@@ -1,4 +1,21 @@
-import type { TitrationResponse } from '../types/numerforge'
+import type {
+  AdiabaticFlameResponse,
+  ReactionCalorimetryResponse,
+  ThermalMixingResponse,
+  TitrationResponse,
+} from '../types/numerforge'
+
+function triggerCsvDownload(csv: string, filename: string): void {
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = filename
+  document.body.appendChild(link)
+  link.click()
+  document.body.removeChild(link)
+  URL.revokeObjectURL(url)
+}
 
 /**
  * Build a CSV string of the computed titration table (volume_ml, ph, dph_dv, plus optional alpha fractions).
@@ -25,10 +42,6 @@ export function buildTitrationCsv(data: TitrationResponse): string {
  * Trigger a browser download of the computed titration CSV file.
  */
 export function downloadTitrationCsv(data: TitrationResponse): void {
-  const csv = buildTitrationCsv(data)
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
-  const url = URL.createObjectURL(blob)
-
   const slug = data.analyte.name
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
@@ -38,11 +51,47 @@ export function downloadTitrationCsv(data: TitrationResponse): void {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
 
-  const link = document.createElement('a')
-  link.href = url
-  link.download = `numerforge-titration-${slug}-with-${titrantSlug}.csv`
-  document.body.appendChild(link)
-  link.click()
-  document.body.removeChild(link)
-  URL.revokeObjectURL(url)
+  triggerCsvDownload(buildTitrationCsv(data), `numerforge-titration-${slug}-with-${titrantSlug}.csv`)
+}
+
+export function downloadMixingCsv(data: ThermalMixingResponse): void {
+  const rows = ['mass_g,equilibrium_temp_c,ice_remaining_fraction']
+  for (let i = 0; i < data.sweep.x_values.length; i += 1) {
+    rows.push(
+      [
+        data.sweep.x_values[i],
+        data.sweep.eq_temp_c[i],
+        data.sweep.ice_remaining_fraction[i],
+      ].join(','),
+    )
+  }
+  triggerCsvDownload(rows.join('\n') + '\n', 'numerforge-calorimetry-thermal-mixing.csv')
+}
+
+export function downloadReactionCsv(data: ReactionCalorimetryResponse): void {
+  const rows = ['moles_a,final_temp_c,heat_released_kj']
+  for (let i = 0; i < data.sweep.moles_a_values.length; i += 1) {
+    rows.push(
+      [
+        data.sweep.moles_a_values[i],
+        data.sweep.final_temp_c[i],
+        data.sweep.heat_released_kj[i],
+      ].join(','),
+    )
+  }
+  triggerCsvDownload(rows.join('\n') + '\n', 'numerforge-calorimetry-reaction.csv')
+}
+
+export function downloadAdiabaticCsv(data: AdiabaticFlameResponse): void {
+  const rows = ['equivalence_ratio,exact_shomate_temp_k,constant_cp_temp_k']
+  for (let i = 0; i < data.sweep.equivalence_ratios.length; i += 1) {
+    rows.push(
+      [
+        data.sweep.equivalence_ratios[i],
+        data.sweep.exact_shomate_temp_k[i],
+        data.sweep.constant_cp_temp_k[i],
+      ].join(','),
+    )
+  }
+  triggerCsvDownload(rows.join('\n') + '\n', 'numerforge-calorimetry-adiabatic-flame.csv')
 }

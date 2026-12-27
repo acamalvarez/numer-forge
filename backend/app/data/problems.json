@@ -12,10 +12,10 @@
     "slug": "calorimetry-enthalpy",
     "title": "Adiabatic Calorimetry & Enthalpy Balance",
     "discipline": "Chemical Thermodynamics",
-    "tags": ["Enthalpy", "Heat Capacity", "Energy Balance"],
-    "summary": "Solve adiabatic temperature rise, reaction enthalpy, and heat-capacity integrations for batch and flow calorimeters.",
-    "status": "coming_soon",
-    "route": null
+    "tags": ["Enthalpy", "Phase Change", "Shomate Cp(T)", "Energy Balance"],
+    "summary": "Solve adiabatic thermal mixing with ice–water latent heat, constant-pressure reaction calorimetry with cooling extrapolation, and Shomate Cp(T) adiabatic flame temperatures.",
+    "status": "available",
+    "route": "/problems/calorimetry-enthalpy"
   },
   {
     "slug": "pfr-reactor-sizing",

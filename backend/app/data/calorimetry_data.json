@@ -1,0 +1,426 @@
+{
+  "materials": [
+    {
+      "id": "water",
+      "name": "Liquid Water",
+      "formula": "H₂O(l)",
+      "phase": "liquid",
+      "cp_j_per_g_k": 4.184,
+      "density_g_per_ml": 0.997,
+      "notes": "Standard liquid water specific heat capacity at 25 °C."
+    },
+    {
+      "id": "aluminum",
+      "name": "Aluminum",
+      "formula": "Al(s)",
+      "phase": "solid",
+      "cp_j_per_g_k": 0.897,
+      "density_g_per_ml": 2.70,
+      "notes": "Pure solid aluminum at 25 °C."
+    },
+    {
+      "id": "copper",
+      "name": "Copper",
+      "formula": "Cu(s)",
+      "phase": "solid",
+      "cp_j_per_g_k": 0.385,
+      "density_g_per_ml": 8.96,
+      "notes": "Pure solid copper; classic calorimetry metal standard."
+    },
+    {
+      "id": "iron",
+      "name": "Iron",
+      "formula": "Fe(s)",
+      "phase": "solid",
+      "cp_j_per_g_k": 0.449,
+      "density_g_per_ml": 7.87,
+      "notes": "Pure alpha-iron at 25 °C."
+    },
+    {
+      "id": "lead",
+      "name": "Lead",
+      "formula": "Pb(s)",
+      "phase": "solid",
+      "cp_j_per_g_k": 0.128,
+      "density_g_per_ml": 11.34,
+      "notes": "Low specific heat heavy metal (Dulong-Petit limit)."
+    },
+    {
+      "id": "silver",
+      "name": "Silver",
+      "formula": "Ag(s)",
+      "phase": "solid",
+      "cp_j_per_g_k": 0.235,
+      "density_g_per_ml": 10.49,
+      "notes": "Pure solid silver at 25 °C."
+    },
+    {
+      "id": "gold",
+      "name": "Gold",
+      "formula": "Au(s)",
+      "phase": "solid",
+      "cp_j_per_g_k": 0.129,
+      "density_g_per_ml": 19.30,
+      "notes": "Pure solid gold at 25 °C."
+    },
+    {
+      "id": "borosilicate_glass",
+      "name": "Borosilicate Glass",
+      "formula": "SiO₂/B₂O₃",
+      "phase": "solid",
+      "cp_j_per_g_k": 0.830,
+      "density_g_per_ml": 2.23,
+      "notes": "Laboratory Pyrex-grade borosilicate glass."
+    },
+    {
+      "id": "ethanol",
+      "name": "Ethanol",
+      "formula": "C₂H₅OH(l)",
+      "phase": "liquid",
+      "cp_j_per_g_k": 2.440,
+      "density_g_per_ml": 0.789,
+      "notes": "Liquid ethanol at 25 °C."
+    },
+    {
+      "id": "ethylene_glycol",
+      "name": "Ethylene Glycol",
+      "formula": "C₂H₆O₂(l)",
+      "phase": "liquid",
+      "cp_j_per_g_k": 2.430,
+      "density_g_per_ml": 1.113,
+      "notes": "Heat-transfer fluid at 25 °C."
+    }
+  ],
+  "reactions": [
+    {
+      "id": "hcl_naoh_neutralization",
+      "name": "Strong Acid–Base Neutralization (HCl + NaOH)",
+      "equation": "H⁺(aq) + OH⁻(aq) → H₂O(l)",
+      "delta_h_kj_per_mol": -57.32,
+      "reactant_a_label": "HCl",
+      "reactant_b_label": "NaOH",
+      "stoich_a": 1.0,
+      "stoich_b": 1.0,
+      "notes": "Standard enthalpy of neutralization of strong monoprotic acid and strong base at 25 °C."
+    },
+    {
+      "id": "naoh_dissolution",
+      "name": "Sodium Hydroxide Dissolution",
+      "equation": "NaOH(s) → Na⁺(aq) + OH⁻(aq)",
+      "delta_h_kj_per_mol": -44.51,
+      "reactant_a_label": "NaOH(s)",
+      "reactant_b_label": "Water (excess)",
+      "stoich_a": 1.0,
+      "stoich_b": 1.0,
+      "notes": "Exothermic infinite-dilution enthalpy of solution of solid NaOH in water at 25 °C."
+    },
+    {
+      "id": "nh4no3_dissolution",
+      "name": "Ammonium Nitrate Cold-Pack Dissolution",
+      "equation": "NH₄NO₃(s) → NH₄⁺(aq) + NO₃⁻(aq)",
+      "delta_h_kj_per_mol": 25.69,
+      "reactant_a_label": "NH₄NO₃(s)",
+      "reactant_b_label": "Water (excess)",
+      "stoich_a": 1.0,
+      "stoich_b": 1.0,
+      "notes": "Endothermic dissolution used in instant chemical cold packs (25 °C)."
+    },
+    {
+      "id": "cacl2_dissolution",
+      "name": "Calcium Chloride Hot-Pack Dissolution",
+      "equation": "CaCl₂(s) → Ca²⁺(aq) + 2 Cl⁻(aq)",
+      "delta_h_kj_per_mol": -81.30,
+      "reactant_a_label": "CaCl₂(s)",
+      "reactant_b_label": "Water (excess)",
+      "stoich_a": 1.0,
+      "stoich_b": 1.0,
+      "notes": "Strongly exothermic hydration enthalpy of anhydrous calcium chloride at 25 °C."
+    },
+    {
+      "id": "mg_hcl_reaction",
+      "name": "Magnesium + Hydrochloric Acid",
+      "equation": "Mg(s) + 2 HCl(aq) → MgCl₂(aq) + H₂(g)",
+      "delta_h_kj_per_mol": -466.85,
+      "reactant_a_label": "Mg(s)",
+      "reactant_b_label": "HCl(aq)",
+      "stoich_a": 1.0,
+      "stoich_b": 2.0,
+      "notes": "Classic metal-acid calorimetry reaction (2 mol HCl per 1 mol Mg)."
+    }
+  ],
+  "shomate_species": [
+    {
+      "id": "CO2",
+      "name": "Carbon Dioxide",
+      "formula": "CO₂(g)",
+      "delta_hf_298_kj_per_mol": -393.51,
+      "ranges": [
+        {
+          "t_min_k": 200.0,
+          "t_max_k": 1200.0,
+          "a": 24.99735,
+          "b": 55.18696,
+          "c": -33.69137,
+          "d": 7.948387,
+          "e": -0.136638
+        },
+        {
+          "t_min_k": 1200.0,
+          "t_max_k": 6000.0,
+          "a": 58.16639,
+          "b": 2.720074,
+          "c": -0.492289,
+          "d": 0.038844,
+          "e": -6.447293
+        }
+      ]
+    },
+    {
+      "id": "H2O_g",
+      "name": "Water Vapor",
+      "formula": "H₂O(g)",
+      "delta_hf_298_kj_per_mol": -241.826,
+      "ranges": [
+        {
+          "t_min_k": 200.0,
+          "t_max_k": 1700.0,
+          "a": 30.092,
+          "b": 6.832514,
+          "c": 6.793435,
+          "d": -2.53448,
+          "e": 0.082139
+        },
+        {
+          "t_min_k": 1700.0,
+          "t_max_k": 6000.0,
+          "a": 41.96426,
+          "b": 8.622053,
+          "c": -1.49978,
+          "d": 0.098119,
+          "e": -11.15764
+        }
+      ]
+    },
+    {
+      "id": "O2",
+      "name": "Oxygen",
+      "formula": "O₂(g)",
+      "delta_hf_298_kj_per_mol": 0.0,
+      "ranges": [
+        {
+          "t_min_k": 200.0,
+          "t_max_k": 700.0,
+          "a": 31.32234,
+          "b": -20.23531,
+          "c": 57.86644,
+          "d": -36.50624,
+          "e": -0.007374
+        },
+        {
+          "t_min_k": 700.0,
+          "t_max_k": 2000.0,
+          "a": 30.03235,
+          "b": 8.772972,
+          "c": -3.988133,
+          "d": 0.788313,
+          "e": -0.741599
+        },
+        {
+          "t_min_k": 2000.0,
+          "t_max_k": 6000.0,
+          "a": 20.91111,
+          "b": 10.72071,
+          "c": -2.020498,
+          "d": 0.146449,
+          "e": 9.245722
+        }
+      ]
+    },
+    {
+      "id": "N2",
+      "name": "Nitrogen",
+      "formula": "N₂(g)",
+      "delta_hf_298_kj_per_mol": 0.0,
+      "ranges": [
+        {
+          "t_min_k": 200.0,
+          "t_max_k": 500.0,
+          "a": 28.98641,
+          "b": 1.853978,
+          "c": -9.647459,
+          "d": 16.63537,
+          "e": 0.000117
+        },
+        {
+          "t_min_k": 500.0,
+          "t_max_k": 2000.0,
+          "a": 19.50583,
+          "b": 19.88705,
+          "c": -8.598535,
+          "d": 1.369784,
+          "e": 0.527601
+        },
+        {
+          "t_min_k": 2000.0,
+          "t_max_k": 6000.0,
+          "a": 35.51872,
+          "b": 1.128728,
+          "c": -0.196103,
+          "d": 0.014662,
+          "e": -4.55376
+        }
+      ]
+    },
+    {
+      "id": "CH4",
+      "name": "Methane",
+      "formula": "CH₄(g)",
+      "delta_hf_298_kj_per_mol": -74.87,
+      "ranges": [
+        {
+          "t_min_k": 200.0,
+          "t_max_k": 1300.0,
+          "a": -0.703029,
+          "b": 108.4773,
+          "c": -42.52157,
+          "d": 5.862788,
+          "e": 0.678565
+        }
+      ]
+    },
+    {
+      "id": "H2",
+      "name": "Hydrogen",
+      "formula": "H₂(g)",
+      "delta_hf_298_kj_per_mol": 0.0,
+      "ranges": [
+        {
+          "t_min_k": 200.0,
+          "t_max_k": 1000.0,
+          "a": 33.066178,
+          "b": -11.363417,
+          "c": 11.432816,
+          "d": -2.772874,
+          "e": -0.158558
+        },
+        {
+          "t_min_k": 1000.0,
+          "t_max_k": 2500.0,
+          "a": 18.563083,
+          "b": 12.257357,
+          "c": -2.859786,
+          "d": 0.268238,
+          "e": 1.97799
+        }
+      ]
+    },
+    {
+      "id": "C2H6",
+      "name": "Ethane",
+      "formula": "C₂H₆(g)",
+      "delta_hf_298_kj_per_mol": -84.0,
+      "ranges": [
+        {
+          "t_min_k": 200.0,
+          "t_max_k": 1500.0,
+          "a": -3.06,
+          "b": 186.2,
+          "c": -65.4,
+          "d": 8.1,
+          "e": 0.14
+        }
+      ]
+    },
+    {
+      "id": "C3H8",
+      "name": "Propane",
+      "formula": "C₃H₈(g)",
+      "delta_hf_298_kj_per_mol": -104.7,
+      "ranges": [
+        {
+          "t_min_k": 200.0,
+          "t_max_k": 1500.0,
+          "a": -4.22,
+          "b": 306.3,
+          "c": -158.6,
+          "d": 32.15,
+          "e": 0.0
+        }
+      ]
+    },
+    {
+      "id": "C2H5OH_g",
+      "name": "Ethanol Vapor",
+      "formula": "C₂H₅OH(g)",
+      "delta_hf_298_kj_per_mol": -234.8,
+      "ranges": [
+        {
+          "t_min_k": 200.0,
+          "t_max_k": 1500.0,
+          "a": 9.01,
+          "b": 214.1,
+          "c": -83.9,
+          "d": 1.37,
+          "e": 0.0
+        }
+      ]
+    }
+  ],
+  "fuels": [
+    {
+      "id": "methane",
+      "species_id": "CH4",
+      "name": "Methane",
+      "formula": "CH₄(g)",
+      "equation": "CH₄ + 2 O₂ → CO₂ + 2 H₂O(g)",
+      "nu_o2": 2.0,
+      "nu_co2": 1.0,
+      "nu_h2o": 2.0,
+      "notes": "Primary component of natural gas; complete-combustion lower heating value (LHV) ≈ 802.3 kJ/mol."
+    },
+    {
+      "id": "hydrogen",
+      "species_id": "H2",
+      "name": "Hydrogen",
+      "formula": "H₂(g)",
+      "equation": "H₂ + ½ O₂ → H₂O(g)",
+      "nu_o2": 0.5,
+      "nu_co2": 0.0,
+      "nu_h2o": 1.0,
+      "notes": "Carbon-free combustion fuel; LHV ≈ 241.8 kJ/mol."
+    },
+    {
+      "id": "ethane",
+      "species_id": "C2H6",
+      "name": "Ethane",
+      "formula": "C₂H₆(g)",
+      "equation": "C₂H₆ + 3.5 O₂ → 2 CO₂ + 3 H₂O(g)",
+      "nu_o2": 3.5,
+      "nu_co2": 2.0,
+      "nu_h2o": 3.0,
+      "notes": "Light alkane gas; LHV ≈ 1428.5 kJ/mol."
+    },
+    {
+      "id": "propane",
+      "species_id": "C3H8",
+      "name": "Propane",
+      "formula": "C₃H₈(g)",
+      "equation": "C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O(g)",
+      "nu_o2": 5.0,
+      "nu_co2": 3.0,
+      "nu_h2o": 4.0,
+      "notes": "LPG combustion benchmark; LHV ≈ 2043.1 kJ/mol."
+    },
+    {
+      "id": "ethanol_vapor",
+      "species_id": "C2H5OH_g",
+      "name": "Ethanol Vapor",
+      "formula": "C₂H₅OH(g)",
+      "equation": "C₂H₅OH + 3 O₂ → 2 CO₂ + 3 H₂O(g)",
+      "nu_o2": 3.0,
+      "nu_co2": 2.0,
+      "nu_h2o": 3.0,
+      "notes": "Oxygenated biofuel vapor; LHV ≈ 1277.7 kJ/mol."
+    }
+  ]
+}

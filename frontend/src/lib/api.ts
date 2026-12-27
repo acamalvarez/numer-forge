@@ -1,7 +1,14 @@
 import type {
+  AdiabaticFlameRequest,
+  AdiabaticFlameResponse,
+  CalorimetryReferenceResponse,
   CompoundRecord,
   CompoundType,
   ProblemMetadata,
+  ReactionCalorimetryRequest,
+  ReactionCalorimetryResponse,
+  ThermalMixingRequest,
+  ThermalMixingResponse,
   TitrationRequest,
   TitrationResponse,
 } from '../types/numerforge'
@@ -95,6 +102,45 @@ export function simulateTitration(
   signal?: AbortSignal,
 ): Promise<TitrationResponse> {
   return requestJson<TitrationResponse>('/api/solvers/titration', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+    signal,
+  })
+}
+
+export function fetchCalorimetryReference(
+  signal?: AbortSignal,
+): Promise<CalorimetryReferenceResponse> {
+  return requestJson<CalorimetryReferenceResponse>('/api/data/calorimetry', { signal })
+}
+
+export function simulateThermalMixing(
+  payload: ThermalMixingRequest,
+  signal?: AbortSignal,
+): Promise<ThermalMixingResponse> {
+  return requestJson<ThermalMixingResponse>('/api/solvers/calorimetry/mixing', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+    signal,
+  })
+}
+
+export function simulateReactionCalorimetry(
+  payload: ReactionCalorimetryRequest,
+  signal?: AbortSignal,
+): Promise<ReactionCalorimetryResponse> {
+  return requestJson<ReactionCalorimetryResponse>('/api/solvers/calorimetry/reaction', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+    signal,
+  })
+}
+
+export function simulateAdiabaticFlame(
+  payload: AdiabaticFlameRequest,
+  signal?: AbortSignal,
+): Promise<AdiabaticFlameResponse> {
+  return requestJson<AdiabaticFlameResponse>('/api/solvers/calorimetry/adiabatic', {
     method: 'POST',
     body: JSON.stringify(payload),
     signal,
