@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "acid-base-titration",
+    "title": "Acid–Base Titration & pH Equilibrium",
+    "discipline": "Analytical Chemistry",
+    "tags": ["Equilibrium", "Charge Balance", "Root Finding", "Polyprotic"],
+    "summary": "Simulate exact aqueous titration curves, first derivatives (dpH/dV), equivalence points, buffer windows, and fractional species distributions using a unified charge-balance solver with water autoionization.",
+    "status": "available",
+    "route": "/problems/acid-base-titration"
+  },
+  {
+    "slug": "calorimetry-enthalpy",
+    "title": "Adiabatic Calorimetry & Enthalpy Balance",
+    "discipline": "Chemical Thermodynamics",
+    "tags": ["Enthalpy", "Heat Capacity", "Energy Balance"],
+    "summary": "Solve adiabatic temperature rise, reaction enthalpy, and heat-capacity integrations for batch and flow calorimeters.",
+    "status": "coming_soon",
+    "route": null
+  },
+  {
+    "slug": "pfr-reactor-sizing",
+    "title": "Plug Flow Reactor (PFR) Conversion & Sizing",
+    "discipline": "Reaction Engineering",
+    "tags": ["ODE Integration", "Kinetics", "Design Equation"],
+    "summary": "Integrate molar and energy balances along reactor volume for isothermal and non-isothermal gas/liquid-phase reactions.",
+    "status": "coming_soon",
+    "route": null
+  },
+  {
+    "slug": "mccabe-thiele-distillation",
+    "title": "McCabe–Thiele Binary Distillation",
+    "discipline": "Separations",
+    "tags": ["VLE", "Stage Stepping", "Reflux Ratio"],
+    "summary": "Determine minimum reflux, theoretical trays, and optimal feed stage for binary vapor–liquid equilibrium columns.",
+    "status": "coming_soon",
+    "route": null
+  },
+  {
+    "slug": "pid-loop-tuning",
+    "title": "PID Process Control & Step Response",
+    "discipline": "Process Control",
+    "tags": ["Transfer Functions", "Stability", "Tuning"],
+    "summary": "Simulate closed-loop step and disturbance responses for FOPDT models with IMC and Ziegler–Nichols tuning.",
+    "status": "coming_soon",
+    "route": null
+  }
+]
