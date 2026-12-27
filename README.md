@@ -110,6 +110,10 @@ npm run lint
 | `GET` | `/api/problems` | Registered NumerForge solver catalog |
 | `GET` | `/api/data/compounds` | Curated acid/base dataset (optional `?type=` filter) |
 | `POST` | `/api/solvers/titration` | Run an exact aqueous titration simulation (curated or custom analyte) |
+| `GET` | `/api/data/calorimetry` | Curated calorimetry materials, aqueous reactions, and combustion fuels |
+| `POST` | `/api/solvers/calorimetry/mixing` | Solve adiabatic thermal mixing and ice–water latent-heat equilibrium |
+| `POST` | `/api/solvers/calorimetry/reaction` | Solve coffee-cup reaction calorimetry and Newton cooling extrapolation |
+| `POST` | `/api/solvers/calorimetry/adiabatic` | Solve NIST Shomate $C_p(T)$ adiabatic flame temperature and $\phi$-sweep |
 
 ---
 

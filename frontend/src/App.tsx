@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
+import { CalorimetryPage } from './pages/CalorimetryPage'
 import { CatalogPage } from './pages/CatalogPage'
 import { TitrationPage } from './pages/TitrationPage'
 
@@ -10,6 +11,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<CatalogPage />} />
           <Route path="/problems/acid-base-titration" element={<TitrationPage />} />
+          <Route path="/problems/calorimetry-enthalpy" element={<CalorimetryPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Layout>
